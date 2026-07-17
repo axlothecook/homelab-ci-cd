@@ -4,7 +4,7 @@ All my self-hosted projects deploy to my Raspberry Pi the same way, so instead o
 ## The pipeline
 I made a diagram of the whole flow. A push to main kicks off GitHub Actions: tests run first, then the app is built into an arm64 Docker image and pushed to GHCR, then CI connects to the Pi over Tailscale and the Pi pulls the new image and restarts its stack. If a test fails, nothing gets deployed.
 
-// diagram goes here
+![images](https://github.com/user-attachments/assets/c24fc7db-e529-47be-b9f3-d014f65b813f)
 
 ## How does GitHub Container Registry (GHCR) work here?
 After pushing to main branch, GitHub Actions builds the app into a Docker image. Then CI logs into ghcr.io, tags the image and pushes it as a package stored under my GitHub account, from which the Pi pulls via docker compose pull and runs it. 
